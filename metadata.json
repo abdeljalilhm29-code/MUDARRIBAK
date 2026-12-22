@@ -1,0 +1,6 @@
+{
+  "name": "مدرّبك الشخصي – Google Edition",
+  "description": "تطبيق رياضي وتغذوي متكامل بالعربية الفصحى لجميع أنحاء العالم العربي مع مكتبة تمارين، مدرب ذكي للزيادة التدريجية، حاسبة تغذية، قاعدة بيانات أطعمة عربية شائعة، متابعة تقدم، ولوحة إدارة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

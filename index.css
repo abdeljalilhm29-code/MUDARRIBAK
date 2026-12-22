@@ -1,0 +1,371 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Cairo', system-ui, -apple-system, sans-serif;
+  --font-body: 'Tajawal', 'Cairo', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ==================== الهويات البصرية (5 ألوان محبوبة عالمياً) ==================== */
+
+/* 1. ذهبي ملكي (الافتراضي) */
+:root,
+[data-theme='gold'] {
+  --t-outer-bg: #050403;
+  --t-canvas: #0b0a08;
+  --t-nav-bg: rgba(14, 12, 10, 0.95);
+  --t-header-bg: rgba(11, 10, 8, 0.95);
+  --t-surface: #171410;
+  --t-surface-deep: #12100d;
+  --t-surface-modal: #14110d;
+  --t-surface-elevated: #1e1910;
+  --t-surface-hover: #211c13;
+  --t-track: #241e16;
+  --t-line: #2d261c;
+  --t-line-subtle: #231d15;
+  --t-line-strong: #3c3325;
+  --t-line-accent: #6e571c;
+  --t-accent: #d4af37;
+  --t-accent-light: #e7c966;
+  --t-accent-dark: #b38e26;
+  --t-accent-soft: #262014;
+  --t-accent-secondary: #846924;
+  --t-accent-ink: #0b0a08;
+  --t-text: #f5efe6;
+  --t-text-body: #ded4c5;
+  --t-text-muted: #bfb29d;
+  --t-text-subtle: #8a7d69;
+  --t-macro-2: #b7a163;
+  --t-macro-3: #8f7a45;
+  --t-muscle-muted: #2a241c;
+  --t-muscle-stroke: #3f362b;
+  --t-muscle-head: #211c16;
+  --t-ok: #34d399;
+  --t-ok-bg: #101915;
+  --t-ok-border: #24392f;
+  --t-warn: #f59e0b;
+  --t-warn-bg: #1b1310;
+  --t-warn-border: #3e2a20;
+  --t-danger: #f87171;
+  --t-danger-bg: #2b1414;
+  --t-shadow: 0 0 60px rgba(0, 0, 0, 0.85);
+}
+
+/* 2. أزرق رياضي */
+[data-theme='blue'] {
+  --t-outer-bg: #030712;
+  --t-canvas: #070d17;
+  --t-nav-bg: rgba(9, 15, 26, 0.95);
+  --t-header-bg: rgba(7, 13, 23, 0.95);
+  --t-surface: #101a2b;
+  --t-surface-deep: #0b1320;
+  --t-surface-modal: #0e1726;
+  --t-surface-elevated: #152338;
+  --t-surface-hover: #182840;
+  --t-track: #1b2a42;
+  --t-line: #1f304a;
+  --t-line-subtle: #18263b;
+  --t-line-strong: #2c4366;
+  --t-line-accent: #1d4ed8;
+  --t-accent: #3b82f6;
+  --t-accent-light: #60a5fa;
+  --t-accent-dark: #2563eb;
+  --t-accent-soft: #132542;
+  --t-accent-secondary: #1e4d8c;
+  --t-accent-ink: #ffffff;
+  --t-text: #f0f6ff;
+  --t-text-body: #d3e1f5;
+  --t-text-muted: #9eb4d4;
+  --t-text-subtle: #7088ab;
+  --t-macro-2: #38bdf8;
+  --t-macro-3: #6366f1;
+  --t-muscle-muted: #1b283d;
+  --t-muscle-stroke: #2c4160;
+  --t-muscle-head: #142033;
+  --t-ok: #34d399;
+  --t-ok-bg: #0c1f1a;
+  --t-ok-border: #1d4739;
+  --t-warn: #fbbf24;
+  --t-warn-bg: #1e180c;
+  --t-warn-border: #473818;
+  --t-danger: #f87171;
+  --t-danger-bg: #2a1316;
+  --t-shadow: 0 0 60px rgba(0, 0, 0, 0.85);
+}
+
+/* 3. أخضر زمردي */
+[data-theme='emerald'] {
+  --t-outer-bg: #030a07;
+  --t-canvas: #07100c;
+  --t-nav-bg: rgba(9, 19, 14, 0.95);
+  --t-header-bg: rgba(7, 16, 12, 0.95);
+  --t-surface: #101f18;
+  --t-surface-deep: #0b1611;
+  --t-surface-modal: #0e1b15;
+  --t-surface-elevated: #14291f;
+  --t-surface-hover: #172f24;
+  --t-track: #1b3328;
+  --t-line: #1d352b;
+  --t-line-subtle: #162921;
+  --t-line-strong: #2b4e3f;
+  --t-line-accent: #047857;
+  --t-accent: #10b981;
+  --t-accent-light: #34d399;
+  --t-accent-dark: #059669;
+  --t-accent-soft: #102e23;
+  --t-accent-secondary: #15664b;
+  --t-accent-ink: #04130d;
+  --t-text: #ecfdf5;
+  --t-text-body: #cce9dc;
+  --t-text-muted: #93bba9;
+  --t-text-subtle: #6a9180;
+  --t-macro-2: #2dd4bf;
+  --t-macro-3: #84cc16;
+  --t-muscle-muted: #182b22;
+  --t-muscle-stroke: #284537;
+  --t-muscle-head: #12211a;
+  --t-ok: #4ade80;
+  --t-ok-bg: #0d2215;
+  --t-ok-border: #1e4a2f;
+  --t-warn: #fbbf24;
+  --t-warn-bg: #1e190c;
+  --t-warn-border: #473a18;
+  --t-danger: #f87171;
+  --t-danger-bg: #2a1316;
+  --t-shadow: 0 0 60px rgba(0, 0, 0, 0.85);
+}
+
+/* 4. أحمر قرمزي */
+[data-theme='crimson'] {
+  --t-outer-bg: #080405;
+  --t-canvas: #11090a;
+  --t-nav-bg: rgba(19, 10, 12, 0.95);
+  --t-header-bg: rgba(17, 9, 10, 0.95);
+  --t-surface: #1e1113;
+  --t-surface-deep: #170d0f;
+  --t-surface-modal: #1a0f11;
+  --t-surface-elevated: #281518;
+  --t-surface-hover: #2d181c;
+  --t-track: #331c20;
+  --t-line: #3b2226;
+  --t-line-subtle: #2e1a1d;
+  --t-line-strong: #543036;
+  --t-line-accent: #b91c1c;
+  --t-accent: #ef4444;
+  --t-accent-light: #f87171;
+  --t-accent-dark: #dc2626;
+  --t-accent-soft: #361418;
+  --t-accent-secondary: #8c2828;
+  --t-accent-ink: #ffffff;
+  --t-text: #fff1f2;
+  --t-text-body: #ebd4d6;
+  --t-text-muted: #c49fa3;
+  --t-text-subtle: #9a7478;
+  --t-macro-2: #fb923c;
+  --t-macro-3: #e11d48;
+  --t-muscle-muted: #2e1b1e;
+  --t-muscle-stroke: #4c2b30;
+  --t-muscle-head: #241417;
+  --t-ok: #34d399;
+  --t-ok-bg: #102019;
+  --t-ok-border: #204235;
+  --t-warn: #fbbf24;
+  --t-warn-bg: #241a0d;
+  --t-warn-border: #4d3719;
+  --t-danger: #fca5a5;
+  --t-danger-bg: #3b1316;
+  --t-shadow: 0 0 60px rgba(0, 0, 0, 0.85);
+}
+
+/* 5. أبيض نهاري نقي (Light Mode) */
+[data-theme='light'] {
+  --t-outer-bg: #e2e6ec;
+  --t-canvas: #f3f5f8;
+  --t-nav-bg: rgba(255, 255, 255, 0.96);
+  --t-header-bg: rgba(255, 255, 255, 0.96);
+  --t-surface: #ffffff;
+  --t-surface-deep: #f0f2f6;
+  --t-surface-modal: #ffffff;
+  --t-surface-elevated: #fdf7e7;
+  --t-surface-hover: #f6f8fb;
+  --t-track: #e5e9f0;
+  --t-line: #e2e6ed;
+  --t-line-subtle: #edf0f5;
+  --t-line-strong: #cbd2de;
+  --t-line-accent: #c99a1e;
+  --t-accent: #b8860b;
+  --t-accent-light: #9e7106;
+  --t-accent-dark: #8a6204;
+  --t-accent-soft: #fbf2d9;
+  --t-accent-secondary: #d4aa40;
+  --t-accent-ink: #ffffff;
+  --t-text: #111827;
+  --t-text-body: #1f2937;
+  --t-text-muted: #4b5563;
+  --t-text-subtle: #64748b;
+  --t-macro-2: #2563eb;
+  --t-macro-3: #059669;
+  --t-muscle-muted: #d5dce6;
+  --t-muscle-stroke: #b5bfcf;
+  --t-muscle-head: #cbd5e1;
+  --t-ok: #059669;
+  --t-ok-bg: #ecfdf5;
+  --t-ok-border: #a7f3d0;
+  --t-warn: #b45309;
+  --t-warn-bg: #fffbeb;
+  --t-warn-border: #fde68a;
+  --t-danger: #dc2626;
+  --t-danger-bg: #fef2f2;
+  --t-shadow: 0 12px 48px rgba(15, 23, 42, 0.14);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--t-outer-bg);
+    color: var(--t-text);
+    font-family: var(--font-body);
+    direction: rtl;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: 0.01em;
+  }
+
+  body {
+    line-height: 1.6;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--t-canvas);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--t-line);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--t-line-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--t-accent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* البطاقة الموحدة المتكيفة مع الهوية المختارة */
+.luxury-card {
+  background-color: var(--t-surface);
+  border: 1px solid var(--t-line);
+  border-radius: 1rem;
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.luxury-card-hover:hover {
+  border-color: var(--t-line-accent);
+  background-color: var(--t-surface-hover);
+}
+
+.gold-btn {
+  background: linear-gradient(135deg, var(--t-accent-light) 0%, var(--t-accent) 55%, var(--t-accent-dark) 100%);
+  color: var(--t-accent-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gold-btn:hover {
+  filter: brightness(1.07);
+}
+
+.gold-btn:active {
+  transform: scale(0.985);
+}
+
+.gold-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.ghost-btn {
+  background-color: transparent;
+  border: 1px solid var(--t-line-strong);
+  color: var(--t-text);
+  font-family: var(--font-display);
+  font-weight: 600;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.ghost-btn:hover {
+  border-color: var(--t-accent);
+  color: var(--t-accent-light);
+  background-color: var(--t-surface-elevated);
+}
+
+.obsidian-input {
+  background-color: var(--t-surface-deep);
+  border: 1px solid var(--t-line);
+  color: var(--t-text);
+  border-radius: 0.625rem;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.obsidian-input:focus {
+  border-color: var(--t-accent);
+  outline: none;
+}
+
+.obsidian-input::placeholder {
+  color: var(--t-text-subtle);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
